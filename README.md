@@ -20,6 +20,7 @@ Ce guide fait partie d'une série : [howtogit](https://github.com/LoicRU/howtogi
 | Publier un site de documentation | [J. Publier la documentation](#j-publier-la-documentation) |
 | Empêcher la doc de devenir obsolète | [K. Docs as code : maintenir la documentation](#k-docs-as-code--maintenir-la-documentation) |
 | Copier un modèle et l'adapter | [L. Templates prêts à copier](#l-templates-prêts-à-copier) |
+| Voir une documentation complète, page par page | [L.11 Exemple complet](#l11-exemple-complet--la-doc-de-devreclaim) et le dossier [`exemple-devreclaim/`](exemple-devreclaim/) |
 | Corriger une doc existante | [M. Erreurs fréquentes](#m-erreurs-fréquentes) et [N. Checklist finale](#n-checklist-finale) |
 
 **Conventions du guide.**
@@ -122,6 +123,7 @@ Ce guide fait partie d'une série : [howtogit](https://github.com/LoicRU/howtogi
   - [L.8 ADR](#l8-adr)
   - [L.9 AGENTS.md](#l9-agentsmd)
   - [L.10 Page de dépannage](#l10-page-de-dépannage)
+  - [L.11 Exemple complet : la doc de devreclaim](#l11-exemple-complet--la-doc-de-devreclaim)
 - [M. Erreurs fréquentes](#m-erreurs-fréquentes)
   - [Avant / après](#avant--après)
 - [N. Checklist finale](#n-checklist-finale)
@@ -942,7 +944,7 @@ Template : [L.8](#l8-adr).
 ### G.4 Statuts, numérotation et cycle de vie
 
 - **Numérotation séquentielle** sur 4 chiffres : `0001-utiliser-postgresql.md`, `0002-…`. Le numéro ne change jamais.
-- **Un ADR accepté n'est pas réécrit.** Si la décision change, écris un **nouvel ADR** qui la remplace, et passe l'ancien au statut « Remplacé par [ADR-0007](0007-…) ». L'historique des raisonnements a de la valeur.
+- **Un ADR accepté n'est pas réécrit.** Si la décision change, écris un **nouvel ADR** qui la remplace, et passe l'ancien au statut `Remplacé par [ADR-0007](0007-titre.md)`. L'historique des raisonnements a de la valeur.
 - **Un index** (`docs/adr/README.md`) liste les ADR avec leur statut.
 - Le premier ADR est souvent **« 0001 — Enregistrer les décisions d'architecture »**, qui explique le processus lui-même.
 
@@ -1774,6 +1776,29 @@ avec Ctrl+F.
 Ouvre une [issue](https://github.com/OWNER/REPO/issues/new/choose) avec :
 ta version (`<COMMANDE --version>`), ton système, la commande lancée et la sortie complète.
 ````
+
+### L.11 Exemple complet : la doc de devreclaim
+
+Les templates montrent des pages isolées. Le dossier **[`exemple-devreclaim/`](exemple-devreclaim/)** montre une documentation **entière**, où les pages se répondent. Elle est construite sur un vrai projet public, [devreclaim](https://github.com/LoicRU/devreclaim) : un outil en ligne de commande qui scanne et nettoie le disque d'un développeur sous Windows (artefacts de projets, caches de paquets, disques WSL2).
+
+| Fichier | Type | Ce qu'il illustre |
+| --- | --- | --- |
+| [`docs/index.md`](exemple-devreclaim/docs/index.md) | Accueil | Tableau d'orientation, liens par type ([D.2](#d2-la-page-daccueil-de-la-doc)) |
+| [`docs/tutoriels/premier-nettoyage.md`](exemple-devreclaim/docs/tutoriels/premier-nettoyage.md) | Tutoriel | Un seul chemin, résultat attendu à chaque étape ([B.3](#b3-le-tutoriel)) |
+| [`docs/guides/compacter-un-disque-wsl.md`](exemple-devreclaim/docs/guides/compacter-un-disque-wsl.md) | Guide pratique | Prérequis, variantes réelles, vérification finale ([B.4](#b4-le-guide-pratique-how-to)) |
+| [`docs/guides/nettoyer-les-caches-dans-wsl.md`](exemple-devreclaim/docs/guides/nettoyer-les-caches-dans-wsl.md) | Guide pratique | Ce qui n'est **pas** fait, dit explicitement |
+| [`docs/reference/cli.md`](exemple-devreclaim/docs/reference/cli.md) | Référence | Même structure pour chaque commande, codes de sortie, format JSON ([B.5](#b5-la-référence)) |
+| [`docs/reference/categories.md`](exemple-devreclaim/docs/reference/categories.md) | Référence | Tableaux exhaustifs et factuels |
+| [`docs/explications/modele-de-securite.md`](exemple-devreclaim/docs/explications/modele-de-securite.md) | Explication | Le pourquoi, les compromis, un schéma Mermaid ([B.6](#b6-lexplication)) |
+| [`docs/adr/0001-corbeille-par-defaut.md`](exemple-devreclaim/docs/adr/0001-corbeille-par-defaut.md) | ADR | Contexte, options écartées, conséquences positives et négatives ([G](#g-documenter-les-décisions-adr)) |
+| [`docs/depannage.md`](exemple-devreclaim/docs/depannage.md) | Dépannage | Titres = messages d'erreur exacts ([F.6](#f6-documenter-la-configuration-et-les-erreurs)) |
+| [`AGENTS.md`](exemple-devreclaim/AGENTS.md) | Agents IA | Commandes, carte du code, règles vérifiables ([I.3](#i3-que-mettre-dedans)) |
+| [`CHANGELOG.md`](exemple-devreclaim/CHANGELOG.md) | Changelog | Keep a Changelog avec seulement `[Unreleased]` avant la première version ([E.2](#e2-changelogmd)) |
+
+**Comment l'étudier :** prends un sujet (par exemple « nettoyer ») et lis-le dans chacun des quatre types. Le tutoriel ne cite que trois options, la référence les liste toutes, le guide pratique part d'un objectif, l'explication dit pourquoi l'outil refuse certaines actions. C'est la séparation décrite en [B.7](#b7-ne-pas-mélanger-les-types).
+
+> [!NOTE]
+> Les commandes, options et garde-fous ont été relevés dans le code de devreclaim (novembre 2026). Les sorties de terminal sont **illustratives** : leur format suit le code, mais les chemins et les tailles sont inventés. Ce dossier est un exemple pédagogique, pas la documentation officielle du projet.
 
 ---
 
